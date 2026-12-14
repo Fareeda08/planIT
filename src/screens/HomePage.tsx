@@ -1,4 +1,5 @@
-import {AppState,
+import {
+  AppState,
   StyleSheet,
   Text,
   View,
@@ -245,7 +246,7 @@ export default function HomeScreen() {
           )}
         </View>
 
-        <Text style={styles.sectionTitle}>Today's priorities</Text>
+        <Text style={styles.sectionTitle}>{"Today's priorities"}</Text>
 
         {todayTasks.length === 0 ? (
           <View style={styles.taskCard}>
@@ -326,11 +327,13 @@ export default function HomeScreen() {
             </View>
           ))
         )}
+      </ScrollView>
 
+      <View style={styles.addTaskContainer}>
         <Pressable style={styles.addTaskButton} onPress={openTaskModal}>
           <Text style={styles.addTaskButtonText}>+ Add Task</Text>
         </Pressable>
-      </ScrollView>
+      </View>
 
       <Modal
         visible={modalVisible}
@@ -584,8 +587,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 16,
     alignItems: "center",
-    marginTop: 15,
-    marginBottom: 30,
   },
 
   addTaskButtonText: {
@@ -699,5 +700,11 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: "700",
     marginLeft: 8,
+  },
+  addTaskContainer: {
+    paddingHorizontal: 24,
+    paddingTop: 12,
+    paddingBottom: 12,
+    backgroundColor: "#15151B",
   },
 });

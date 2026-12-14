@@ -69,7 +69,7 @@ useEffect(() => {
       <Text style={styles.userName}>{userName}</Text>
 
       <Text style={styles.subtitle}>
-        Let's make today count. Chasing greatness daily
+        {"Let's make today count. Chasing greatness daily"}
       </Text>
     </View>
   );

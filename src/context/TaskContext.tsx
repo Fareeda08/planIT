@@ -1,5 +1,6 @@
 import type { Task } from "../types/task";
-import { createContext, useContext, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 type TaskContextType = {
@@ -14,17 +15,48 @@ type TaskProviderProps = {
   children: ReactNode;
 };
 
+const STORAGE_KEY = "@planit_tasks";
+
 const TaskContext = createContext<TaskContextType | undefined>(undefined);
 
 export function TaskProvider({ children }: TaskProviderProps) {
-  const [tasks, setTasks] = useState<Task[]>([
-    {
-      id: "2",
-      title: "Cook",
-      scheduledDate: "2027-03-23",
-      completed: false,
-    },
-  ]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  // Load saved tasks when the app starts
+  useEffect(() => {
+    const loadTasks = async () => {
+      try {
+        const savedTasks = await AsyncStorage.getItem(STORAGE_KEY);
+
+        if (savedTasks !== null) {
+          const parsedTasks: Task[] = JSON.parse(savedTasks);
+          setTasks(parsedTasks);
+        }
+
+        setIsHydrated(true);
+      } catch (error) {
+        console.error("Error loading tasks:", error);
+      }
+    };
+
+    loadTasks();
+  }, []);
+
+  // Save tasks whenever they change
+  useEffect(() => {
+    if (!isHydrated) return;
+
+    const saveTasks = async () => {
+      try {
+        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      } catch (error) {
+        console.error("Error saving tasks:", error);
+      }
+    };
+
+    saveTasks();
+  }, [tasks, isHydrated]);
 
   const addTask = (task: Task) => {
     setTasks((currentTasks) => [...currentTasks, task]);
